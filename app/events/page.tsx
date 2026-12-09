@@ -1,3 +1,4 @@
+import { secretRiding } from "@/data/secret-riding";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import {
@@ -74,11 +75,11 @@ const fallbackEvents = [
     slug: "secret-riding",
     eyebrow: "Secret Riding",
     category: "lifestyle-riding",
-    status: "coming-soon",
-    location: "TBA",
+    status: "journey-2026",
+    location: secretRiding.location,
     shortDescription:
-      "Road trip eksklusif, penuh tantangan dan petualangan oleh Rifat Sungkar dan Sissy Priscillia menjelajahi berbagai spot rahasia di Indonesia yang belum pernah dikunjungi sebelumnya.",
-    thumbnailUrl: "/images/rs-lifestyle.png",
+      secretRiding.summary,
+    thumbnailUrl: secretRiding.image,
   },
 ];
 
@@ -98,10 +99,10 @@ export default async function EventsPage() {
           slug: event.slug || "#",
           eyebrow: event.eyebrow || "Campaign Event",
           category: event.category,
-          status: event.status,
-          location: event.location || "TBA",
-          shortDescription: event.shortDescription || "",
-          thumbnailUrl:
+          status: event.slug === secretRiding.slug ? "journey-2026" : event.status,
+          location: event.slug === secretRiding.slug ? secretRiding.location : event.location || "TBA",
+          shortDescription: event.slug === secretRiding.slug ? secretRiding.summary : event.shortDescription || "",
+          thumbnailUrl: event.slug === secretRiding.slug ? secretRiding.image :
             getCMSMediaUrl(event.thumbnailImage) ||
             getCMSMediaUrl(event.heroImage) ||
             "/images/revisi-rs/page-3/rs-about-hero.webp",
@@ -246,7 +247,7 @@ export default async function EventsPage() {
                     >
                       <div className="flex items-center justify-between gap-4 px-5 py-4">
                         <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[#07090d]">
-                          See What's Next
+                          Lihat Cerita Selengkapnya
                         </span>
 
                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#07090d] text-sm text-white">

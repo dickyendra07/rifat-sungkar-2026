@@ -1,3 +1,4 @@
+import { secretRiding } from "@/data/secret-riding";
 import {
   formatEventCategory,
   getCMSMediaUrl,
@@ -20,8 +21,8 @@ const fallbackEvents = [
     eyebrow: "Secret Riding",
     category: "lifestyle-riding",
     description:
-      "Road trip eksklusif, penuh tantangan dan petualangan oleh Rifat Sungkar dan Sissy Priscillia menjelajahi berbagai spot rahasia di Indonesia yang belum pernah dikunjungi sebelumnya.",
-    image: "/images/rs-lifestyle.png",
+      secretRiding.summary,
+    image: secretRiding.image,
   },
 ];
 
@@ -35,8 +36,8 @@ export default async function EventsPreviewSection() {
           slug: event.slug || "#",
           eyebrow: event.eyebrow || "Campaign Event",
           category: event.category,
-          description: event.shortDescription || "",
-          image:
+          description: event.slug === secretRiding.slug ? secretRiding.summary : event.shortDescription || "",
+          image: event.slug === secretRiding.slug ? secretRiding.image :
             getCMSMediaUrl(event.thumbnailImage) ||
             getCMSMediaUrl(event.heroImage) ||
             "/images/revisi-rs/rs-home-hero.webp",
@@ -100,7 +101,7 @@ export default async function EventsPreviewSection() {
                   >
                     <div className="flex items-center justify-between gap-4 px-5 py-4">
                       <span className="text-[11px] font-black uppercase tracking-[0.22em] text-[#07090d]">
-                        See What's Next
+                        Lihat Cerita Selengkapnya
                       </span>
 
                       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#07090d] text-sm text-white">

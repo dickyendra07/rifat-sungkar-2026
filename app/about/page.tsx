@@ -1,3 +1,7 @@
+import Image from "next/image";
+import Link from "next/link";
+import SponsorsSection from "@/components/SponsorsSection";
+import { secretRiding } from "@/data/secret-riding";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 
@@ -125,12 +129,12 @@ export default function AboutPage() {
                   Discover The Legacy
                 </a>
 
-                <a
+                <Link
                   href="/events"
                   className="inline-flex items-center justify-center rounded-full border border-white/20 bg-black/20 px-8 py-4 text-[11px] font-black uppercase tracking-[0.24em] text-white/85 backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-black"
                 >
                   Find The Next Event
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -324,6 +328,23 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section id="secret-riding" className="rs-reveal scroll-mt-24 bg-[#07090d] px-6 py-20 md:px-10 lg:px-12">
+        <div className="mx-auto grid max-w-[1440px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#111820] lg:grid-cols-2">
+          <div className="relative min-h-80 lg:min-h-full">
+            <Image fill sizes="(max-width: 1023px) 100vw, 50vw" src={secretRiding.image} alt="Rifat Sungkar dan Sissy Priscillia boncengan di jalan saat Secret Riding" className="object-cover object-center" />
+          </div>
+          <div className="p-8 md:p-12">
+            <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#62d9db]">Secret Riding</p>
+            <h2 className="font-tungsten mt-5 text-5xl uppercase leading-none md:text-6xl">{secretRiding.headline}</h2>
+            <p className="mt-6 text-lg leading-8 text-white/75">{secretRiding.summary}</p>
+            <p className="mt-4 text-sm leading-7 text-[#f2a0b8]">{secretRiding.location} · 2026</p>
+            <Link href="/events/secret-riding" className="mt-8 inline-flex rounded-full bg-gradient-to-r from-[#62d9db] to-[#f19ac2] px-7 py-4 text-sm font-bold text-[#07090d] transition hover:brightness-110">{secretRiding.cta} →</Link>
+          </div>
+        </div>
+      </section>
+
+      <SponsorsSection />
+
       <section className="rs-reveal px-6 pb-24 pt-10 md:px-10 lg:px-12">
         <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#111820]">
           <div className="absolute inset-0 rs-kenburns-bg bg-[url('/images/rs-cta-homepage.png')] bg-cover bg-center opacity-65" />
@@ -350,7 +371,7 @@ export default function AboutPage() {
               </p>
 
               <div className="mt-7 flex flex-col gap-4 sm:flex-row">
-                <a
+                <Link
                   href="/events"
                   className="inline-flex items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#62d9db] to-[#f19ac2] px-8 py-4 text-[11px] font-black uppercase tracking-[0.24em] text-white shadow-lg shadow-pink-500/20 transition hover:scale-[1.02]"
                 >
@@ -358,7 +379,7 @@ export default function AboutPage() {
                     →
                   </span>
                   Explore The Journey Now
-                </a>
+                </Link>
 
                 <a
                   href="/contact"

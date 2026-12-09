@@ -1,3 +1,6 @@
+import Link from "next/link";
+import SecretRidingGallery from "@/components/SecretRidingGallery";
+import { secretRiding } from "@/data/secret-riding";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import {
@@ -39,27 +42,18 @@ const fallbackEvents = [
       "For Rifat Sungkar, motorsport has always been more than speed. It is a discipline, a culture, and a way to build character. Through this campaign, the story continues with El Mayka, bringing a new generation into the same racing spirit.",
   },
   {
-    slug: "secret-riding",
+    slug: secretRiding.slug,
     eyebrow: "Secret Riding",
-    title: "Rifat Sungkar x Sissy Priscillia",
+    title: secretRiding.headline,
     category: "lifestyle-riding",
-    status: "coming-soon",
-    location: "TBA",
-    image: "/images/rs-lifestyle.png",
-    intro:
-      "An exclusive riding journey that captures the lifestyle side of the Sungkar family through adventure, freedom, and togetherness.",
-    overview:
-      "Secret Riding brings a more personal and cinematic side of the campaign. Built around open-road exploration, family bonding, and automotive lifestyle, this event highlights the relationship between Rifat Sungkar and Sissy Priscillia beyond the circuit.",
-    highlights: [
-      "Exclusive riding journey",
-      "Open-road lifestyle story",
-      "Family bonding experience",
-      "Cinematic travel content",
-      "Lifestyle and community activation",
-    ],
-    storyTitle: "Freedom, Family, and the Open Road",
-    storyCopy:
-      "Secret Riding is designed to show another side of automotive culture: the freedom of the road, the joy of shared journeys, and the personal stories that happen beyond racing circuits.",
+    status: "journey-2026",
+    location: secretRiding.location,
+    image: secretRiding.image,
+    intro: secretRiding.summary,
+    overview: secretRiding.body,
+    highlights: ["Perjalanan ke Pacitan", "Eksplorasi Banyuwangi", "Menikmati Batu Karas", "Momen Rifat & Sissy", "Cerita di Sepanjang Jalan"],
+    storyTitle: "Indonesia, dari Kaca Mata Mereka Berdua",
+    storyCopy: secretRiding.closing,
   },
 ];
 
@@ -72,6 +66,13 @@ export async function generateMetadata({ params }: EventDetailPageProps) {
   if (!event) {
     return {
       title: "Event Not Found | Inside RS",
+    };
+  }
+
+  if (slug === secretRiding.slug) {
+    return {
+      title: "Secret Riding: Rifat & Sissy Jelajahi Indonesia | Inside RS",
+      description: secretRiding.summary,
     };
   }
 
@@ -98,6 +99,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
     notFound();
   }
 
+  const isSecretRiding = slug === secretRiding.slug;
   const event = {
     slug,
     eyebrow: cmsEvent?.eyebrow || fallbackEvent?.eyebrow || "Campaign Event",
@@ -127,6 +129,18 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         .filter((item) => item.image) || [],
   };
 
+  // Keep the approved campaign narrative consistent even when CMS contains older copy.
+  if (isSecretRiding) {
+    event.image = secretRiding.image;
+    event.title = secretRiding.headline;
+    event.intro = secretRiding.summary;
+    event.overview = secretRiding.body;
+    event.storyTitle = "Indonesia, dari Kaca Mata Mereka Berdua";
+    event.storyCopy = secretRiding.closing;
+    event.location = secretRiding.location;
+    event.highlights = ["Perjalanan ke Pacitan", "Eksplorasi Banyuwangi", "Menikmati Batu Karas", "Momen Rifat & Sissy", "Cerita di Sepanjang Jalan"];
+  }
+
   return (
     <main className="min-h-screen bg-[#07090d] text-white">
       <Navbar />
@@ -134,7 +148,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       <section className="relative overflow-hidden bg-[#07090d] pt-[88px]">
         <div
           className="relative min-h-[700px] bg-cover bg-center"
-          style={{ backgroundImage: `url('${event.image}')` }}
+          style={{ backgroundImage: `url('${event.image}')`, ...(isSecretRiding ? { backgroundPosition: "50% 45%" } : {}) }}
         >
           <div className="absolute inset-0 bg-black/52" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/45 to-black/30" />
@@ -156,13 +170,13 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
                 <a
-                  href="#overview"
+                  href={isSecretRiding && event.gallery.length > 0 ? "#gallery" : "#overview"}
                   className="inline-flex items-center justify-center gap-4 rounded-full bg-gradient-to-r from-[#62d9db] to-[#f19ac2] px-8 py-4 text-[11px] font-black uppercase tracking-[0.24em] text-white shadow-lg shadow-pink-500/20 transition hover:scale-[1.02]"
                 >
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
                     →
                   </span>
-                  Explore Event
+                  {isSecretRiding ? secretRiding.cta : "Explore Event"}
                 </a>
 
                 <a
@@ -181,7 +195,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
               <div className="mt-7 space-y-4">
                 {[
-                  ["Status", formatEventStatus(event.status)],
+                  [isSecretRiding ? "Tahun Perjalanan" : "Status", isSecretRiding ? "2026" : formatEventStatus(event.status)],
                   ["Category", formatEventCategory(event.category)],
                   ["Location", event.location],
                 ].map(([label, value]) => (
@@ -203,7 +217,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         </div>
       </section>
 
-      <section id="overview" className="bg-[#07090d] px-6 py-20 md:px-10 lg:px-12">
+      <section id="overview" className="scroll-mt-28 bg-[#07090d] px-6 py-20 md:px-10 lg:px-12">
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.32em] text-[#f2a0b8]">
@@ -230,6 +244,8 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
           </div>
         </div>
       </section>
+
+      {isSecretRiding ? <SecretRidingGallery /> : null}
 
       <section className="bg-[#07090d] px-6 py-20 md:px-10 lg:px-12">
         <div className="mx-auto max-w-[1440px]">
@@ -263,7 +279,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       </section>
 
       {event.gallery.length > 0 ? (
-        <section className="bg-[#07090d] px-6 py-20 md:px-10 lg:px-12">
+        <section id="gallery" className="scroll-mt-28 bg-[#07090d] px-6 py-20 md:px-10 lg:px-12">
           <div className="mx-auto max-w-[1440px]">
             <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -277,7 +293,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               </div>
 
               <p className="max-w-xl text-base leading-7 tracking-[0.02em] text-white/62">
-                Selected visual moments from this campaign event, managed directly from the Inside RS CMS.
+                {isSecretRiding ? "Lihat momen perjalanan Rifat dan Sissy menikmati Indonesia bersama." : "Selected visual moments from this campaign event."}
               </p>
             </div>
 
@@ -356,12 +372,12 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                   Contact Team
                 </a>
 
-                <a
+                <Link
                   href="/events"
                   className="inline-flex items-center justify-center rounded-full border border-white/20 bg-black/20 px-8 py-4 text-[11px] font-black uppercase tracking-[0.24em] text-white/85 backdrop-blur-sm transition hover:border-white hover:bg-white hover:text-black"
                 >
                   Back to Events
-                </a>
+                </Link>
               </div>
             </div>
           </div>

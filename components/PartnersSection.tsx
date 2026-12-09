@@ -14,8 +14,9 @@ const fallbackPartners = [
   },
 ];
 
-export default async function PartnersSection() {
+export default async function PartnersSection({ hideWhenEmpty = false }: { hideWhenEmpty?: boolean } = {}) {
   const cmsPartners = await getHomepagePartners();
+  if (hideWhenEmpty && cmsPartners.length === 0) return null;
 
   const partners =
     cmsPartners.length > 0

@@ -212,6 +212,7 @@ export function formatEventCategory(category?: string) {
 
 export function formatEventStatus(status?: string) {
   const labels: Record<string, string> = {
+    "journey-2026": "Perjalanan 2026",
     "coming-soon": "Coming Soon",
     "open-registration": "Open Registration",
     ongoing: "Ongoing",

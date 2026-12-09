@@ -7,6 +7,7 @@ import HeroSection from "@/components/HeroSection";
 import KeyHighlightsSection from "@/components/KeyHighlightsSection";
 import Navbar from "@/components/Navbar";
 import PartnersSection from "@/components/PartnersSection";
+import SponsorsSection from "@/components/SponsorsSection";
 import MediaGallerySection from "@/components/MediaGallerySection";
 import StoriesSection from "@/components/StoriesSection";
 
@@ -21,7 +22,8 @@ export default function Home() {
       <EventsPreviewSection />
       <StoriesSection />
       <MediaGallerySection />
-      <PartnersSection />
+      <SponsorsSection />
+      <PartnersSection hideWhenEmpty />
       <FinalCtaSection />
       <Footer />
     </main>
