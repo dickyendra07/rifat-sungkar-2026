@@ -146,7 +146,21 @@ export default async function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs font-bold uppercase tracking-[0.18em] text-white/36 md:flex-row md:items-center md:justify-between">
           <p>{copyright}</p>
-          <p>Designed for The Legend Continues</p>
+          <div className="flex flex-col gap-2 md:items-end">
+            <p>Designed for The Legend Continues</p>
+            <p>
+              Crafted by{" "}
+              <a
+                href="https://karadigital.id"
+                target="_blank"
+                rel="noopener"
+                title="Kara Digital"
+                className="text-white/60 transition hover:text-[#62d9db]"
+              >
+                Kara Digital
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
